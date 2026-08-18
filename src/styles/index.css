@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where(.light, .light *));
+
+/* ---------------------------------------------------------------------------
+   Theme tokens (CSS variables) — dark adalah default, .light di <html>
+   meng-override seluruh token sehingga semua utility ikut berubah.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  --c-bg: #0b0f17;
+  --c-bg-soft: #0e1420;
+  --c-surface: #121927;
+  --c-surface-2: #1a2334;
+  --c-surface-3: #222d42;
+  --c-border: #24304a;
+  --c-border-strong: #33415f;
+  --c-text: #e9eef8;
+  --c-muted: #8b98b4;
+  --c-accent: #6366f1;
+  --c-accent-text: #a5b4fc;
+  --c-danger: #f43f5e;
+  --c-success: #34d399;
+  --c-warning: #fbbf24;
+}
+
+html.light {
+  color-scheme: light;
+  --c-bg: #eef1f7;
+  --c-bg-soft: #f4f6fa;
+  --c-surface: #ffffff;
+  --c-surface-2: #f3f5fb;
+  --c-surface-3: #e9edf6;
+  --c-border: #dbe2ee;
+  --c-border-strong: #c3cde0;
+  --c-text: #1b2437;
+  --c-muted: #64748b;
+  --c-accent: #4f46e5;
+  --c-accent-text: #4f46e5;
+  --c-danger: #e11d48;
+  --c-success: #059669;
+  --c-warning: #d97706;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-bg-soft: var(--c-bg-soft);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-border: var(--c-border);
+  --color-border-strong: var(--c-border-strong);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-text: var(--c-accent-text);
+  --color-danger: var(--c-danger);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--c-border-strong);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  accent-color: var(--c-accent);
+  cursor: pointer;
+  background: transparent;
+  height: 1.25rem;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--c-surface-3);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: var(--c-accent);
+  border: 2px solid var(--c-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--c-surface-3);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--c-accent);
+  border: 2px solid var(--c-surface);
+}
+input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Kbd badge */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--c-border-strong);
+  background: var(--c-surface-2);
+  color: var(--c-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Animasi ringan
+--------------------------------------------------------------------------- */
+@keyframes fgsb-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: fgsb-eq 0.7s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.eq-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.eq-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes fgsb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-fade-up {
+  animation: fgsb-fade-up 0.25s ease-out both;
+}
+
+@keyframes fgsb-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.anim-pop {
+  animation: fgsb-pop 0.18s ease-out both;
+}
+
+@keyframes fgsb-pulse-danger {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-danger) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--c-danger) 0%, transparent);
+  }
+}
+.anim-pulse-danger {
+  animation: fgsb-pulse-danger 1s ease-out infinite;
+}
+
+@keyframes fgsb-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.anim-blink {
+  animation: fgsb-blink 0.9s ease-in-out infinite;
+}
+
+/* Tombol kontrol bulat generik (music/event mode) */
+.ctrl-btn {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-2);
+  color: var(--c-muted);
+  transition: all 0.15s;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ctrl-btn:hover {
+  color: var(--c-text);
+  border-color: var(--c-border-strong);
+}
+.ctrl-btn:active {
+  transform: scale(0.93);
+}
+
+/* Ripple ringan saat tombol suara ditekan */
+@keyframes fgsb-ripple {
+  from {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+.anim-ripple {
+  animation: fgsb-ripple 0.45s ease-out both;
+}
